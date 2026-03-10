@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SQL Master: La Económica Edition</title>
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500&family=Inter:wght@400;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --neon-blue: #00d2ff;
+            --neon-purple: #9d50bb;
+            --primary: #3b82f6;
+            --secondary: #0a0f1a; 
+            --card-bg: #161b22;
+            --accent: #10b981;
+            --text: #e6edf3;
+            --text-dim: #8b949e;
+            --vs-header: #21262d;
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * { box-sizing: border-box; }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            line-height: 1.6;
+            color: var(--text);
+            background-color: var(--secondary);
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            scroll-behavior: smooth;
+            min-height: 100vh;
+        }
+
+        .wrapper {
+            display: flex;
+            flex: 1;
+        }
+
+        nav {
+            width: 280px;
+            background: #0d1117;
+            color: white;
+            height: 100vh;
+            position: fixed;
+            padding: 40px 20px;
+            border-right: 1px solid #30363d;
+            z-index: 100;
+        }
+
+        nav h2 { 
+            font-size: 0.85rem; 
+            text-transform: uppercase; 
+            letter-spacing: 2px;
+            color: var(--neon-blue);
+            margin-bottom: 40px;
+            text-shadow: 0 0 10px rgba(0, 210, 255, 0.5);
+        }
+
+        nav ul { list-style: none; padding: 0; }
+        nav ul li { margin: 12px 0; }
+
+        nav ul li a { 
+            color: var(--text-dim); 
+            text-decoration: none; 
+            font-size: 0.95rem; 
+            display: block;
+            padding: 12px 18px;
+            border-radius: 12px;
+            transition: var(--transition);
+            border: 1px solid transparent;
+        }
+
+        nav ul li a:hover { 
+            color: var(--neon-blue); 
+            background: rgba(0, 210, 255, 0.05);
+            border-color: rgba(0, 210, 255, 0.3);
+            transform: scale(1.05);
+        }
+
+        main {
+            margin-left: 280px;
+            padding: 60px;
+            width: calc(100% - 280px);
+            max-width: 1100px;
+        }
+
+        h1 { 
+            font-size: 3.5rem; 
+            font-weight: 800;
+            background: linear-gradient(to right, var(--neon-blue), var(--neon-purple));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 10px;
+        }
+
+        .card {
+            background: var(--card-bg);
+            padding: 35px;
+            border-radius: 24px;
+            margin-bottom: 50px;
+            border: 1px solid #30363d;
+            transition: var(--transition);
+            position: relative;
+        }
+
+        .card:hover {
+            border-color: var(--neon-blue);
+            box-shadow: 0 0 30px rgba(0, 210, 255, 0.1);
+        }
+
+        h2 { 
+            color: var(--neon-blue); 
+            font-size: 1.8rem;
+            margin-top: 0;
+        }
+
+        .vs-code-window {
+            background: #010409;
+            border-radius: 12px;
+            overflow: hidden;
+            margin: 25px 0;
+            border: 1px solid #30363d;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+        }
+
+        .vs-header {
+            background: var(--vs-header);
+            padding: 12px 18px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .dot { width: 12px; height: 12px; border-radius: 50%; }
+        .red { background: #ff5f56; }
+        .yellow { background: #ffbd2e; }
+        .green { background: #27c93f; }
+
+        .file-name {
+            color: var(--text-dim);
+            font-size: 0.8rem;
+            margin-left: 10px;
+            font-family: 'Fira Code', monospace;
+        }
+
+        code {
+            padding: 25px;
+            display: block;
+            color: #d7dae0;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.95rem;
+            line-height: 1.7;
+            overflow-x: auto;
+        }
+
+        .keyword { color: #c678dd; } 
+        .string { color: #98c379; }  
+        .comment { color: #5c6370; font-style: italic; }
+
+        .badge {
+            padding: 6px 14px;
+            border-radius: 8px;
+            font-size: 0.7rem;
+            font-weight: 800;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 20px;
+            display: inline-block;
+            border: 1px solid currentColor;
+        }
+
+        .ddl { color: var(--neon-blue); }
+        .dml { color: #f0abfc; }
+        .dcl { color: #fbbf24; }
+        .tcl { color: #ff79c6; }
+
+        .tip {
+            background: rgba(59, 130, 246, 0.1);
+            border-left: 4px solid var(--neon-blue);
+            padding: 20px;
+            border-radius: 0 12px 12px 0;
+            margin-top: 25px;
+            color: #7dd3fc;
+        }
+
+        footer {
+            margin-left: 280px;
+            padding: 40px 60px;
+            background: #0d1117;
+            border-top: 1px solid #30363d;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-radius: 24px 24px 0 0;
+        }
+
+        .footer-content p { margin: 5px 0; font-size: 0.9rem; color: var(--text-dim); }
+        .footer-content p strong { color: var(--neon-blue); }
+
+        .footer-logo img {
+            height: 80px;
+            border-radius: 12px;
+            filter: drop-shadow(0 0 10px rgba(0, 210, 255, 0.2));
+            transition: var(--transition);
+        }
+
+        @keyframes slideIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .card { animation: slideIn 0.8s ease-out forwards; }
+    </style>
+</head>
+<body>
+
+<div class="wrapper">
+    <nav>
+        <h2>SQL Engine v5.0</h2>
+        <ul>
+            <li><a href="#ddl">01. Estructura (DDL)</a></li>
+            <li><a href="#dml">02. Datos (DML)</a></li>
+            <li><a href="#dcl">03. Control (DCL)</a></li>
+            <li><a href="#tcl">04. Flujo (TCL)</a></li>
+        </ul>
+    </nav>
+
+    <main>
+        <header>
+            <h1>SQL Master</h1>
+            <p style="color: var(--text-dim); font-size: 1.2rem;">Manual de operaciones para el núcleo de <strong>"La Económica"</strong>.</p>
+        </header>
+
+        <hr style="border: 0; border-top: 1px solid #30363d; margin: 40px 0;">
+
+        <section id="ddl" class="card">
+            <span class="badge ddl">Data Definition Language</span>
+            <h2>Definición de Núcleo</h2>
+            <div class="vs-code-window">
+                <div class="vs-header">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                    <span class="file-name">schema.sql</span>
+                </div>
+                <code>
+<span class="comment">-- Creación de tabla con restricciones de integridad</span>
+<span class="keyword">CREATE TABLE</span> productos (
+    id <span class="keyword">INT</span> AUTO_INCREMENT <span class="keyword">PRIMARY KEY</span>,
+    nombre <span class="keyword">VARCHAR</span>(<span class="string">100</span>) <span class="keyword">NOT NULL</span>,
+    precio <span class="keyword">DECIMAL</span>(<span class="string">10,2</span>) <span class="keyword">CHECK</span> (precio > <span class="string">0</span>),
+    stock <span class="keyword">INT</span> <span class="keyword">DEFAULT</span> <span class="string">0</span>
+);
+                </code>
+            </div>
+        </section>
+
+        <section id="dml" class="card">
+            <span class="badge dml">Data Manipulation Language</span>
+            <h2>Inyección y Consulta</h2>
+            <div class="vs-code-window">
+                <div class="vs-header">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                    <span class="file-name">queries.sql</span>
+                </div>
+                <code>
+<span class="comment">-- Inserción múltiple de productos</span>
+<span class="keyword">INSERT INTO</span> productos (nombre, precio, stock) 
+<span class="keyword">VALUES</span> (<span class="string">'Arroz 1kg'</span>, <span class="string">3500</span>, <span class="string">50</span>), (<span class="string">'Leche'</span>, <span class="string">4200</span>, <span class="string">20</span>);
+
+<span class="comment">-- Consulta de productos con bajo stock</span>
+<span class="keyword">SELECT</span> * <span class="keyword">FROM</span> productos <span class="keyword">WHERE</span> stock < <span class="string">10</span>;
+                </code>
+            </div>
+        </section>
+
+        <section id="dcl" class="card">
+            <span class="badge dcl">Data Control Language</span>
+            <h2>Seguridad y Accesos</h2>
+            <p>Controla quién puede interactuar con los datos de "La Económica".</p>
+            <div class="vs-code-window">
+                <div class="vs-header">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                    <span class="file-name">security.sql</span>
+                </div>
+                <code>
+<span class="comment">-- Crear un rol para el Cajero</span>
+<span class="keyword">CREATE USER</span> <span class="string">'cajero_ventas'</span>@<span class="string">'localhost'</span> <span class="keyword">IDENTIFIED BY</span> <span class="string">'Pass123*'</span>;
+
+<span class="comment">-- Otorgar solo permisos de lectura e inserción de ventas</span>
+<span class="keyword">GRANT SELECT, INSERT ON</span> la_economica.ventas <span class="keyword">TO</span> <span class="string">'cajero_ventas'</span>@<span class="string">'localhost'</span>;
+
+<span class="comment">-- Revocar permisos de eliminación para evitar fraudes</span>
+<span class="keyword">REVOKE DELETE ON</span> la_economica.* <span class="keyword">FROM</span> <span class="string">'cajero_ventas'</span>@<span class="string">'localhost'</span>;
+                </code>
+            </div>
+            <div class="tip"><strong>Security Tip:</strong> El principio de "mínimo privilegio" asegura que los usuarios solo hagan lo necesario.</div>
+        </section>
+
+        <section id="tcl" class="card">
+            <span class="badge tcl">Transaction Control Language</span>
+            <h2>Protocolo de Transacción</h2>
+            <div class="vs-code-window">
+                <div class="vs-header">
+                    <div class="dot red"></div><div class="dot yellow"></div><div class="dot green"></div>
+                    <span class="file-name">transaction.sql</span>
+                </div>
+                <code>
+<span class="keyword">START TRANSACTION</span>;
+<span class="keyword">UPDATE</span> productos <span class="keyword">SET</span> stock = stock - <span class="string">1</span> <span class="keyword">WHERE</span> id = <span class="string">1</span>;
+<span class="keyword">INSERT INTO</span> ventas (producto_id, fecha) <span class="keyword">VALUES</span> (<span class="string">1</span>, <span class="keyword">NOW</span>());
+<span class="keyword">COMMIT</span>;
+                </code>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer>
+    <div class="footer-content">
+        <p><strong>Dilan Garcia Leon</strong> • 956372</p>
+        <p><strong>Juan Sebastian Gallo Perez</strong> • 1029719</p>
+        <p style="letter-spacing: 1px; text-transform: uppercase; font-size: 0.75rem; margin-top: 10px;">Sistemas Transaccionales</p>
+    </div>
+    <div class="footer-logo">
+        <img src="/Logo/descarga.jpg" alt="Logo Universidad">
+    </div>
+</footer>
+
+</body>
+</html>
